@@ -87,5 +87,7 @@ rostopic echo /cmd_vel
 ```
 で実際のメッセージを確認してみてください
 * base_controller
+Vx,Vy,Vthetaが与えられるとそれぞれのタイヤにおくるべき速度指令が決まる
+[４輪オムニの場合](https://www.jstage.jst.go.jp/article/jacc/53/0/53_0_323/_pdf)
 * usb_can_node
 * can_handler
