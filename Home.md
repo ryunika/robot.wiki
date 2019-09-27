@@ -138,5 +138,5 @@ uint8[8] data
 
 * usb_can_node
 
-/can_rxにきたデータをusbserialで基盤に送り、基盤から送られてきたデータを/can_txにpublishする
+/can_txにきたデータをusbserialで基盤に送り、基盤から送られてきたデータを/can_rxにpublishする
 
