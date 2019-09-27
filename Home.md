@@ -27,10 +27,10 @@ can_plugins
 odometry_source_plugins
 ```
 このなかで
-base_controller_plugins
-can_plugins
+base_controller_plugins、
+can_plugins、
 odometry_source_plugins
-は独自のパッケージなのでここで使い方を説明していきます
+は独自のパッケージなのでここで使い方を説明していきます（それ以外に関してはrosの公式を見るのがわかりやすい）
 ```
 roslaunch robot_control debug.launch
 ```
@@ -40,3 +40,8 @@ rqt_graph
 ```
 下のような画像が表示されます
 ![画像の説明](wiki/images/rosgraph.png)
+* joy_node
+* base_teleop_joy
+* base_controller
+* usb_can_node
+* can_handler
