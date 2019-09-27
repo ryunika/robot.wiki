@@ -169,8 +169,8 @@ launchファイル
 
   <!-- convert x-y velocity to each motor velocity -->
   <node pkg="nodelet" type="nodelet" name="base_controller" args="$(arg nodelet_mode) base_controller_plugins/Omni4 $(arg manager_name)" output="screen">
-    <param name="motor_max_acc" value="1" />
-    <param name="motor_max_vel" value="1" />
+    <param name="motor_max_acc" value="50" />
+    <param name="motor_max_vel" value="80" />
     <param name="invert_x" value="false" />
     <param name="invert_y" value="true" />
     <param name="invert_z" value="true" />
@@ -187,12 +187,32 @@ launchファイル
   <!-- joy teleop -->
   <node pkg="robot_control" type="base_teleop_joy" name="base_teleop_joy" output="screen">
     <rosparam file="$(find robot_control)/config/joy/ds4.yaml" command="load" />
-    <param name="max_lin" value="1" />
-    <param name="max_ang" value="1" />
+    <param name="max_lin" value="10" />
+    <param name="max_ang" value="3" />
     <param name="publish_vel" value="true" />
     <remap from="cmd" to="beta/cmd" />
   </node>
 
 </launch>
 ```
+順番に見ていきます
+
+```
+  <arg name="manager_name" default="nodelet_manager" />
+  <arg name="nodelet_mode" default="standalone" /><!-- set to standalone if you want to use as node-->
+```
+
+[nodelet](http://wiki.ros.org/nodelet)に関する設定
+nodelet_modeを普段はloadにしてrqt_graphなどをみてデバックするときはstandaloneに設定してください
+
+```
+  <!-- CAN -->
+  <node pkg="nodelet" type="nodelet" name="usb_can_node" args="$(arg nodelet_mode) can_plugins/UsbCanNode $(arg manager_name)" output="screen">
+    <param name="port" value="/dev/ttyUSB0"/>
+  </node>
+```
+
+usb_can_nodeを起動しています
+
+
 
