@@ -87,7 +87,15 @@ rostopic echo /cmd_vel
 ```
 で実際のメッセージを確認してみてください
 * base_controller
-Vx,Vy,Vthetaが与えられるとそれぞれのタイヤにおくるべき速度指令が決まる
+
+Vx(linear.x),Vy(linear.y),Vtheta(angular.z)が与えられるとそれぞれのタイヤにおくるべき速度指令が決まる
+
 [４輪オムニの場合](https://www.jstage.jst.go.jp/article/jacc/53/0/53_0_323/_pdf)
+
+```
+rostopic echo /base/motor0_cmd_vel
+```
+
+で実際のメッセージを確認してみてください（MDの仕様でrad/sを表す）
 * usb_can_node
 * can_handler
