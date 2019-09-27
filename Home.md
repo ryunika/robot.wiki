@@ -111,7 +111,7 @@ rostopic echo /base/motor0_cmd_vel
 で実際のメッセージを確認してみてください（MDの仕様でrad/sを表す）
 * can_handler
 
-データをcanに適した型に直す
+データをcanに適した型に直す（もしくはその逆）
 
 ```
 rostopic type /can_rx
@@ -137,4 +137,6 @@ uint8[8] data
 ```
 
 * usb_can_node
+
+/can_rxにきたデータをusbserialで基盤に送り、基盤から送られてきたデータを/can_txにpublishする
 
