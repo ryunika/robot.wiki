@@ -49,8 +49,15 @@ rostopic type /joy
 ```
 sensor_msgs/Joy
 ```
-![](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Joy.html)
+[ググると簡単にドキュメントが見つかります](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Joy.html)
+これによるとfloat32とint32の配列が中身に入っていてることがわかる
+配列のインデックスとそれぞれのボタン（ジョイスティック）が対応している
+```
+rostopic echo /joy
+```
+で実際のメッセージが見れます（コントローラを操作すると値が変わっていくのがわかる）
 * base_teleop_joy
+float32,int32の配列だと扱いづらいのでこのnodeでtwist型に変えます
 * base_controller
 * usb_can_node
 * can_handler
