@@ -110,6 +110,7 @@ rostopic echo /base/motor0_cmd_vel
 
 で実際のメッセージを確認してみてください（MDの仕様でrad/sを表す）
 * can_handler
+
 データをcanに適した型に直す
 
 ```
