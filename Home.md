@@ -249,6 +249,13 @@ betaxのパラメータのところにidをいれて下さい
   </node> 
 ```
 
+base_controllerを起動しています
+motor_max_acc:モーターに送る速度指令の変化量の最大値[rad/s^2]
+motor_max_vel:モーターに送る速度指令の最大値[rad/s]
+invert_x:Vxの反転、x方向の速度指令を送っているのに機体が-x方向に動くときにtrueにする
+robot_radius:機体中心から車輪まで[m]
+wheel_radius:車輪半径[m]
+
 
 
 
