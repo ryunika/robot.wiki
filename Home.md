@@ -263,6 +263,27 @@ robot_radius:機体中心から車輪まで[m]
 
 wheel_radius:車輪半径[m]
 
+```xml
+  <node name="joy_node" pkg="joy" type="joy_node" />    
+
+  <!-- joy teleop -->
+  <node pkg="robot_control" type="base_teleop_joy" name="base_teleop_joy" output="screen">
+    <rosparam file="$(find robot_control)/config/joy/ds4.yaml" command="load" />
+    <param name="max_lin" value="10" />
+    <param name="max_ang" value="3" />
+    <param name="publish_vel" value="true" />
+    <remap from="cmd" to="beta/cmd" />
+  </node>
+```
+
+joy_nodeとbase_teleop_joyを起動しています
+
+max_lig: Vx(Vy)の最大値[m/s]
+
+max_ang: Vthetaの最大値[rad/s]
+
+速度を制限しても加速度制限してないからあんま意味ないかも
+
 
 
 
