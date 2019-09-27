@@ -174,8 +174,8 @@ launchファイル
     <param name="invert_x" value="false" />
     <param name="invert_y" value="true" />
     <param name="invert_z" value="true" />
-    <param name="robot_radius" value="1" />
-    <param name="wheel_radius" value="1" />
+    <param name="robot_radius" value="0.25" />
+    <param name="wheel_radius" value="0.1" />
     <remap from="motor0_cmd_vel" to="base/motor0_cmd_vel" />
     <remap from="motor1_cmd_vel" to="base/motor1_cmd_vel" />
     <remap from="motor2_cmd_vel" to="base/motor2_cmd_vel" />
@@ -197,7 +197,7 @@ launchファイル
 ```
 順番に見ていきます
 
-```
+```xml
   <arg name="manager_name" default="nodelet_manager" />
   <arg name="nodelet_mode" default="standalone" /><!-- set to standalone if you want to use as node-->
 ```
@@ -205,7 +205,7 @@ launchファイル
 [nodelet](http://wiki.ros.org/nodelet)に関する設定
 nodelet_modeを普段はloadにしてrqt_graphなどをみてデバックするときはstandaloneに設定してください
 
-```
+```xml
   <!-- CAN -->
   <node pkg="nodelet" type="nodelet" name="usb_can_node" args="$(arg nodelet_mode) can_plugins/UsbCanNode $(arg manager_name)" output="screen">
     <param name="port" value="/dev/ttyUSB0"/>
@@ -213,6 +213,42 @@ nodelet_modeを普段はloadにしてrqt_graphなどをみてデバックする�
 ```
 
 usb_can_nodeを起動しています
+failed to open serial portって怒られるとき大体portの名前が違うか権限がないかのどっちかです
+
+```xml
+  <node pkg="nodelet" type="nodelet" name="can_handler" args="$(arg nodelet_mode) can_plugins/CanHandler $(arg manager_name)" output="screen">
+    <param name="beta0" value="$(eval 0x4e0)"/>
+    <param name="beta1" value="$(eval 0x4b8)"/>
+    <param name="beta2" value="$(eval 0x4d4)"/>
+    <param name="beta3" value="$(eval 0x4d0)"/>
+    <remap from="beta/motor0_cmd_vel" to="base/motor0_cmd_vel"/>
+    <remap from="beta/motor1_cmd_vel" to="base/motor1_cmd_vel"/>
+    <remap from="beta/motor2_cmd_vel" to="base/motor2_cmd_vel"/>
+    <remap from="beta/motor3_cmd_vel" to="base/motor3_cmd_vel"/>
+  </node>
+```
+
+can_handlerを起動しています
+betaxのパラメータのところにidをいれて下さい
+モーター４つ分しか設定してませんが同様にパラメータを設定すれば10個まで使えます
+
+```xml
+  <!-- convert x-y velocity to each motor velocity -->
+  <node pkg="nodelet" type="nodelet" name="base_controller" args="$(arg nodelet_mode) base_controller_plugins/Omni4 $(arg manager_name)" output="screen">
+    <param name="motor_max_acc" value="50" />
+    <param name="motor_max_vel" value="80" />
+    <param name="invert_x" value="false" />
+    <param name="invert_y" value="true" />
+    <param name="invert_z" value="true" />
+    <param name="robot_radius" value="0.25" />
+    <param name="wheel_radius" value="0.1" />
+    <remap from="motor0_cmd_vel" to="base/motor0_cmd_vel" />
+    <remap from="motor1_cmd_vel" to="base/motor1_cmd_vel" />
+    <remap from="motor2_cmd_vel" to="base/motor2_cmd_vel" />
+    <remap from="motor3_cmd_vel" to="base/motor3_cmd_vel" />
+  </node> 
+```
+
 
 
 
