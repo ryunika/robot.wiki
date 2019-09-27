@@ -1,3 +1,12 @@
+必要なものをインストールします
+
+```
+cd ~/catkin_ws/src
+git clone https://github.com/ryugirou/robot.git --recursive 
+cd ~/catkin_ws
+rosdep install --from-paths src --ignore-src
+```
+
 このパッケージが直接依存するパッケージを見てみます
 ```
 rospack depends1 robot_control
