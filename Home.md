@@ -46,18 +46,35 @@ rqt_graph
 ```
 rostopic type /joy
 ```
+次が返ってきます
 ```
 sensor_msgs/Joy
 ```
 [ググると簡単にドキュメントが見つかります](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Joy.html)
+
 これによるとfloat32とint32の配列が中身に入っていてることがわかる
+
 配列のインデックスとそれぞれのボタン（ジョイスティック）が対応している
 ```
 rostopic echo /joy
 ```
-で実際のメッセージが見れます（コントローラを操作すると値が変わっていくのがわかる）
+で実際のメッセージを確認してみてください（コントローラを操作すると値が変わっていくのがわかる）
 * base_teleop_joy
+
 float32,int32の配列だと扱いづらいのでこのnodeでtwist型に変えます
+
+先ほど同様にして
+```
+rostopic type /cmd_vel
+```
+```
+geometry_msgs/Twist
+```
+[twist型のドキュメントはこれ](http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Twist.html)
+
+geometry_msgs/Vector3型のlinearという変数とangularという変数があるらしい
+
+[geometry_msgs/Vector3のドキュメントはこれで](http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Vector3.html)
 * base_controller
 * usb_can_node
 * can_handler
