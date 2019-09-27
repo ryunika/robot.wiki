@@ -1,2 +1,29 @@
-Welcome to the robot wiki!
+このパッケージが直接依存するパッケージを見てみます
+```
+rospack depends1 robot_control
+```
+```
+gazebo_ros
+roscpp
+rospy
+std_msgs
+tf
+control_msgs
+controller_manager
+robot_state_publisher
+gmapping
+effort_controllers
+urg_node
+move_base
+amcl
+map_server
+gazebo_ros_control
+dwa_local_planner
+joy
+dynamic_reconfigure
+base_controller_plugins
+can_plugins
+odometry_source_plugins
+```
+
 ![画像の説明](wiki/images/rosgraph.png)
