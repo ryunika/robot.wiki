@@ -80,6 +80,7 @@ float64のx,y,zという変数がある
 
 twist型のドキュメントに
 >　# This expresses velocity in free space broken into its linear and angular parts.
+
 コメントしてあるようにこれらは速度と角速度のx,y,z軸成分を表している
 ```
 rostopic echo /cmd_vel
