@@ -6,7 +6,6 @@ git clone https://github.com/ryugirou/robot.git --recursive
 cd ~/catkin_ws
 rosdep install --from-paths src --ignore-src
 ```
-
 このパッケージが直接依存するパッケージを見てみます
 ```
 rospack depends1 robot_control
@@ -299,6 +298,7 @@ max_ang: Vthetaの最大値[rad/s]
 
 速度を制限しても加速度制限してないからあんま意味ないかも
 
+不具合を見つけたらissueに書くか、修正してプルリクエストをして欲しい
 
 
 
