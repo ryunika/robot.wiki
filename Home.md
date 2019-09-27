@@ -92,10 +92,48 @@ Vx(linear.x),Vy(linear.y),Vtheta(angular.z)が与えられるとそれぞれの�
 
 [４輪オムニの場合](https://www.jstage.jst.go.jp/article/jacc/53/0/53_0_323/_pdf)
 
+メッセージの型は
+
+```
+rostopic type /base/motor0_cmd_vel
+```
+
+```
+std_msgs/Float64
+```
+
+float64みたいです
+
 ```
 rostopic echo /base/motor0_cmd_vel
 ```
 
 で実際のメッセージを確認してみてください（MDの仕様でrad/sを表す）
-* usb_can_node
 * can_handler
+データをcanに適した型に直す
+
+```
+rostopic type /can_rx
+```
+```
+can_msgs/CanFrame
+```
+
+これはググッて出てこないと思います
+
+```
+cat ~/catkin_ws/src/robot/can_msgs/msg/CanFrame.msg
+```
+
+```
+Header header
+uint32 id
+bool is_rtr
+bool is_extended
+bool is_error
+uint8 dlc
+uint8[8] data
+```
+
+* usb_can_node
+
