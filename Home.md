@@ -141,7 +141,7 @@ uint8[8] data
 /can_txにきたデータをusbserialで基盤に送り、基盤から送られてきたデータを/can_rxにpublishする
 
 launchファイル
-```
+```xml:launch/debug.launch
 <?xml version="1.0"?>
 <launch>
   <arg name="manager_name" default="nodelet_manager" />
@@ -167,18 +167,6 @@ launchファイル
     <remap from="beta/motor3_cmd_vel" to="base/motor3_cmd_vel"/>
   </node>
 
-  <!-- publish odom to TF 
-  <node pkg="nodelet" type="nodelet" name="odom_broadcaster" 
-  args="$(arg nodelet_mode) odometry_source_plugins/OdomBroadcaster $(arg manager_name)" output="screen">
-    <param name="odom_frame" value="/odom" />
-    <param name="base_frame"  value="/odom_link" />
-    <param name="publish_rate"  value="100" />
-    <remap from="odom/x" to="base/odom/x"/>
-    <remap from="odom/y" to="base/odom/y"/>
-    <remap from="odom/yaw" to="base/odom/yaw"/>
-  </node>    
-  -->
-
   <!-- convert x-y velocity to each motor velocity -->
   <node pkg="nodelet" type="nodelet" name="base_controller" args="$(arg nodelet_mode) base_controller_plugins/Omni4 $(arg manager_name)" output="screen">
     <param name="motor_max_acc" value="1" />
@@ -194,7 +182,7 @@ launchファイル
     <remap from="motor3_cmd_vel" to="base/motor3_cmd_vel" />
   </node>    
 
-	<node name="joy_node" pkg="joy" type="joy_node" />    
+  <node name="joy_node" pkg="joy" type="joy_node" />    
 
   <!-- joy teleop -->
   <node pkg="robot_control" type="base_teleop_joy" name="base_teleop_joy" output="screen">
