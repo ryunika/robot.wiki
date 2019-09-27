@@ -278,6 +278,12 @@ wheel_radius:車輪半径[m]
 
 joy_nodeとbase_teleop_joyを起動しています
 
+```xml
+<rosparam file="$(find robot_control)/config/joy/ds4.yaml" command="load" />
+```
+
+ここはint32[],float32[]のインデックスとボタンの対応が書いてあるファイルを読み込んでます
+
 max_lig: Vx(Vy)の最大値[m/s]
 
 max_ang: Vthetaの最大値[rad/s]
