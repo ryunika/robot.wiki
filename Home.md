@@ -41,6 +41,7 @@ rqt_graph
 下のような画像が表示されます
 ![画像の説明](wiki/images/rosgraph.png)
 * [joy_node](http://wiki.ros.org/joy)
+
 コントローラからの入力を/joyというトピックにpublishしています
 ```
 rostopic type /joy
@@ -48,6 +49,7 @@ rostopic type /joy
 ```
 sensor_msgs/Joy
 ```
+![](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Joy.html)
 * base_teleop_joy
 * base_controller
 * usb_can_node
