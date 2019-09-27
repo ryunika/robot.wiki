@@ -75,6 +75,16 @@ geometry_msgs/Twist
 geometry_msgs/Vector3型のlinearという変数とangularという変数があるらしい
 
 [geometry_msgs/Vector3のドキュメントはこれで](http://docs.ros.org/melodic/api/geometry_msgs/html/msg/Vector3.html)
+
+float64のx,y,zという変数がある
+
+twist型のドキュメントに
+>　# This expresses velocity in free space broken into its linear and angular parts.
+コメントしてあるようにこれらは速度と角速度のx,y,z軸成分を表している
+```
+rostopic echo /cmd_vel
+```
+で実際のメッセージを確認してみてください
 * base_controller
 * usb_can_node
 * can_handler
