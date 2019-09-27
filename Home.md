@@ -2,6 +2,7 @@
 ```
 rospack depends1 robot_control
 ```
+結果は次のようになります
 ```
 gazebo_ros
 roscpp
@@ -25,5 +26,17 @@ base_controller_plugins
 can_plugins
 odometry_source_plugins
 ```
-
+このなかで
+base_controller_plugins
+can_plugins
+odometry_source_plugins
+は独自のパッケージなのでここで使い方を説明していきます
+```
+roslaunch robot_control debug.launch
+```
+別のターミナルを開いて
+```
+rqt_graph
+```
+下のような画像が表示されます
 ![画像の説明](wiki/images/rosgraph.png)
